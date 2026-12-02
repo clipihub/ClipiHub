@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Clipi Hub · Premium Creative Studio</title>
+
+  <!-- Icons & Typed.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+  <!-- EmailJS -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- ================= CSS (styles.css) ================= -->
+  <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f5f5f7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-light: #86868b;
+    --accent: #0071e3;
+    --accent-indigo: #6366f1;
+    --accent-purple: #8b5cf6;
+    --accent-glow: rgba(0, 113, 227, 0.25);
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg-strong: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --subtle-border: rgba(0, 0, 0, 0.05);
+    --radius-xl: 32px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --transition: all 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img, video { max-width: 100%; display: block; }
+
+  .parallax-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; will-change: transform; }
+  .parallax-bg .layer { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.52; will-change: transform; transition: transform 0.12s ease-out; }
+  .parallax-bg .layer-1 { width: 600px; height: 600px; top: -6%; left: -5%; background: radial-gradient(circle, rgba(0, 113, 227, 0.16), rgba(59, 130, 246, 0.04)); animation: floatBlob 26s ease-in-out infinite alternate; }
+  .parallax-bg .layer-2 { width: 520px; height: 520px; bottom: 8%; right: -6%; background: radial-gradient(circle, rgba(139, 92, 246, 0.13), rgba(59, 130, 246, 0.03)); animation: floatBlob 30s ease-in-out infinite alternate-reverse; }
+  .parallax-bg .layer-3 { width: 420px; height: 420px; top: 42%; left: 44%; background: radial-gradient(circle, rgba(0, 113, 227, 0.10), transparent); animation: floatBlob 22s ease-in-out infinite alternate; }
+  .parallax-bg .layer-4 { width: 360px; height: 360px; bottom: 28%; left: 8%; background: radial-gradient(circle, rgba(99, 102, 241, 0.09), transparent); animation: floatBlob 34s ease-in-out infinite alternate-reverse; }
+
+  @keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(24px, -22px) scale(1.06); }
+    100% { transform: translate(-18px, 24px) scale(0.96); }
+  }
+
+  .grid-overlay {
+    position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.018) 1px, transparent 1px);
+    background-size: 64px 64px; z-index: 1; pointer-events: none;
+  }
+
+  header {
+    position: fixed; top: 0; left: 0; width: 100%; padding: 0 48px; height: 76px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    z-index: 1000; border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .logo {
+    font-size: 25px; font-weight: 700; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #1d1d1f 40%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; cursor: pointer;
+  }
+  .logo span { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .main-nav { display: flex; gap: 28px; align-items: center; }
+  .nav-link { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: var(--transition); position: relative; padding: 6px 2px; cursor: pointer; }
+  .nav-link:hover, .nav-link.active { color: var(--text); }
+  .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-indigo)); transition: var(--transition); border-radius: 2px; }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text-secondary); background: none; border: none; font-family: inherit; cursor: pointer; padding: 8px 12px; border-radius: 20px; transition: var(--transition); }
+  .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--text); background: rgba(0, 113, 227, 0.06); }
+  .nav-dropdown-trigger i { font-size: 11px; transition: transform 0.3s ease; }
+  .nav-dropdown:hover .nav-dropdown-trigger i, .nav-dropdown.open .nav-dropdown-trigger i { transform: rotate(180deg); }
+
+  .nav-dropdown-menu {
+    position: absolute; top: calc(100% + 10px); right: 0; min-width: 240px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+    border-radius: 20px; padding: 8px; opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: all 0.28s cubic-bezier(0.25, 0.1, 0.25, 1); z-index: 1005;
+  }
+  .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+  .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 13px; font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: all 0.25s ease; }
+  .dropdown-item i { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: rgba(0, 113, 227, 0.08); color: var(--accent); }
+  .dropdown-item:hover, .dropdown-item.active { background: rgba(0, 113, 227, 0.08); color: var(--text); }
+  .dropdown-item.active { font-weight: 600; color: var(--accent); }
+
+  .nav-cta { padding: 9px 20px; border-radius: 30px; font-size: 13.5px; font-weight: 600; background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; box-shadow: 0 4px 16px rgba(0, 113, 227, 0.22); transition: var(--transition); }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0, 113, 227, 0.34); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; z-index: 1002; }
+  .hamburger span { display: block; width: 26px; height: 2.2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+  .hamburger.active span:nth-child(1) { transform: translateY(7.2px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7.2px) rotate(-45deg); }
+
+  main { position: relative; z-index: 2; padding-top: 76px; }
+  .page-view { animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes pageFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+  section { padding: 96px 0; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 113, 227, 0.08); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.9px; padding: 6px 16px; border-radius: 40px; text-transform: uppercase; border: 1px solid rgba(0, 113, 227, 0.12); margin-bottom: 20px; }
+  .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-indigo), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+  .section-title { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; }
+  .section-sub { font-size: 18px; line-height: 1.65; color: var(--text-secondary); }
+
+  .btn-primary, .btn-outline { padding: 15px 34px; border-radius: 40px; font-weight: 600; font-size: 15.5px; transition: var(--transition); border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; box-shadow: 0 6px 24px rgba(0, 113, 227, 0.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0, 113, 227, 0.38); }
+  .btn-outline { background: var(--glass-bg); backdrop-filter: blur(12px); color: var(--text); border: 1px solid rgba(0, 0, 0, 0.08); }
+  .btn-outline:hover { background: rgba(255, 255, 255, 0.88); border-color: var(--accent); transform: translateY(-2px); }
+
+  .hero-section { min-height: calc(100vh - 76px); display: flex; align-items: center; padding: 48px 0 72px; }
+  .hero-grid { display: flex; align-items: center; justify-content: space-between; gap: 64px; width: 100%; }
+  .hero-content { flex: 1; max-width: 590px; }
+  .hero-content h1 { font-size: 62px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 12px; }
+  .hero-role { font-size: 26px; font-weight: 500; color: var(--text-secondary); margin-bottom: 22px; min-height: 40px; }
+  .hero-role .typed-text { font-weight: 600; }
+  .hero-summary { font-size: 18px; line-height: 1.72; color: var(--text-secondary); margin-bottom: 34px; max-width: 510px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+  .social-row { display: flex; gap: 12px; }
+  .social-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); transition: var(--transition); font-size: 16px; }
+  .social-icon:hover { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; transform: translateY(-3px); }
+
+  .hero-visual { flex: 0 0 410px; display: flex; justify-content: center; align-items: center; }
+  .hero-frame { width: 410px; height: 500px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .brand-core { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 82%; padding: 2.6rem 1.4rem; position: relative; z-index: 0; background: rgba(255, 255, 255, 0.48); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8); border-radius: 38px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04); margin-left: 54px; animation: premiumFloat 6s ease-in-out infinite alternate; }
+  @keyframes premiumFloat { 0% { transform: translateY(0px); } 100% { transform: translateY(-12px); } }
+
+  .avatar-img { position: absolute; top: 50%; left: 6%; transform: translate(-50%, -50%) rotate(-8deg) scale(1); width: 88%; height: auto; z-index: 1; pointer-events: none; animation: premiumAvatarTilt 8s ease-in-out infinite alternate; }
+  @keyframes premiumAvatarTilt { 0% { transform: translate(-50%, -50%) rotate(-9deg) scale(1); } 100% { transform: translate(-46%, -54%) rotate(-5deg) scale(1.05); } }
+
+  .brand-core .brand-icon { font-size: 64px; background: linear-gradient(135deg, #5b6bf6, #4f46e5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  .brand-core h2 { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .brand-core h2 span { background: linear-gradient(135deg, #3b82f6, #4f46e5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .brand-core .tagline { font-size: 0.92rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 14px; }
+  .brand-core .tag { background: rgba(255, 255, 255, 0.85); padding: 6px 18px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.95); }
+  .brand-core p { color: var(--text-light); font-size: 0.8rem; margin-top: 12px; }
+
+  .about-panel { background: var(--glass-bg); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); padding: 56px 52px; box-shadow: 0 8px 36px rgba(0, 0, 0, 0.025); }
+  .about-top { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+  .about-top h2 { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .about-top p { font-size: 17.5px; line-height: 1.75; color: var(--text-secondary); }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pillar-item { background: rgba(255, 255, 255, 0.52); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: var(--radius-lg); padding: 28px 24px; transition: var(--transition); }
+  .pillar-item:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.8); }
+  .pillar-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(0, 113, 227, 0.08); color: var(--accent); font-size: 18px; margin-bottom: 16px; }
+  .pillar-item h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .pillar-item p { font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+
+  .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .category-card { background: var(--glass-bg); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: var(--transition); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03); position: relative; }
+  .category-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.82); border-color: rgba(0, 113, 227, 0.28); box-shadow: 0 22px 54px rgba(0, 113, 227, 0.11); }
+  .category-preview { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0d0e12; overflow: hidden; }
+  .category-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .category-card:hover .category-preview img { transform: scale(1.04); }
+  .category-preview-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.48) 100%); display: flex; justify-content: space-between; align-items: flex-start; padding: 20px; }
+  .category-tag-pill { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 30px; }
+  .category-count-pill { background: rgba(29, 29, 31, 0.68); backdrop-filter: blur(12px); color: #fff; font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 30px; }
+  .category-body { padding: 28px 32px 32px; display: flex; flex-direction: column; flex: 1; }
+  .category-title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+  .category-title-group { display: flex; align-items: center; gap: 12px; }
+  .category-icon-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, rgba(0, 113, 227, 0.12), rgba(99, 102, 241, 0.12)); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .category-body h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .category-arrow { width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 113, 227, 0.08); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 14px; transition: var(--transition); flex-shrink: 0; }
+  .category-card:hover .category-arrow { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; transform: translateX(4px); }
+  .category-body p { font-size: 15.5px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 18px; }
+  .category-explore-link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  .category-page { padding: 40px 0 96px; }
+  .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 30px; background: var(--glass-bg-strong); backdrop-filter: blur(14px); border: 1px solid var(--glass-border); font-size: 14px; font-weight: 600; color: var(--text); transition: var(--transition); }
+  .back-btn:hover { transform: translateX(-3px); border-color: var(--accent); color: var(--accent); }
+  .breadcrumb-trail { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-secondary); }
+  .breadcrumb-trail a:hover { color: var(--accent); }
+  .breadcrumb-trail .current { color: var(--text); font-weight: 600; }
+
+  .style-switcher-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 44px; }
+  .style-pill { padding: 10px 20px; border-radius: 30px; font-size: 13.5px; font-weight: 500; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-secondary); transition: var(--transition); }
+  .style-pill:hover { background: rgba(255, 255, 255, 0.85); color: var(--text); }
+  .style-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; border-color: transparent; box-shadow: 0 4px 16px rgba(0, 113, 227, 0.25); }
+
+  .category-hero-header { max-width: 760px; margin-bottom: 48px; }
+  .category-hero-header h1 { font-size: 52px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 16px; }
+  .category-hero-header p { font-size: 18.5px; line-height: 1.7; color: var(--text-secondary); }
+
+  .projects-gallery { display: grid; gap: 32px; margin-bottom: 72px; }
+  .projects-gallery.layout-dynamic-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-gallery.layout-showcase-feature { grid-template-columns: repeat(2, 1fr); }
+  .projects-gallery.layout-showcase-feature .project-card.is-featured { grid-column: span 2; }
+  .projects-gallery.layout-vertical-focus { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  .projects-gallery.layout-cinema-widescreen { grid-template-columns: 1fr; }
+
+  .project-card { background: var(--glass-bg); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 10px 36px rgba(0, 0, 0, 0.03); transition: var(--transition); }
+  .project-card:hover { transform: translateY(-5px); border-color: rgba(0, 113, 227, 0.22); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06); }
+  .project-media-wrap { position: relative; width: 100%; background: #0a0a0c; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .project-media-wrap.aspect-16-9 { aspect-ratio: 16 / 9; }
+  .project-media-wrap.aspect-9-16 { aspect-ratio: 9 / 14; max-height: 580px; }
+  .project-media-wrap.aspect-1-1 { aspect-ratio: 16 / 11; }
+  .project-media-wrap video { width: 100%; height: 100%; object-fit: contain; background: #0a0a0c; }
+  .project-info { padding: 26px 30px 30px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .project-tag { font-size: 11.5px; font-weight: 600; color: var(--accent); background: rgba(0, 113, 227, 0.08); padding: 4px 12px; border-radius: 20px; }
+  .project-info h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .project-info p { font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+
+  .category-cta-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55)); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: var(--radius-xl); padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; box-shadow: 0 12px 40px rgba(0, 113, 227, 0.06); }
+  .category-cta-copy { max-width: 600px; }
+  .category-cta-copy h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .category-cta-copy p { font-size: 16px; color: var(--text-secondary); line-height: 1.6; }
+  .category-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+  .contact-info h3 { font-size: 26px; font-weight: 700; margin-bottom: 24px; }
+  .contact-item { display: flex; align-items: center; gap: 18px; padding: 18px 22px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: var(--radius-md); border: 1px solid var(--glass-border); margin-bottom: 14px; transition: var(--transition); }
+  .contact-item:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.8); }
+  .contact-item i { font-size: 18px; color: var(--accent); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0, 113, 227, 0.08); border-radius: 12px; flex-shrink: 0; }
+  .contact-item strong { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .contact-item a, .contact-item span { font-size: 15.5px; font-weight: 500; color: var(--text); }
+  .contact-item a:hover { color: var(--accent); }
+
+  .contact-form { background: var(--glass-bg); backdrop-filter: blur(22px); padding: 40px; border-radius: var(--radius-xl); border: 1px solid var(--glass-border); }
+  .form-group { margin-bottom: 18px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px 18px; background: rgba(255, 255, 255, 0.65); border: 1.5px solid rgba(0, 0, 0, 0.06); border-radius: var(--radius-sm); font-size: 15.5px; font-family: inherit; color: var(--text); transition: var(--transition); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .contact-form button { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); color: #fff; border: none; border-radius: 40px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .contact-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 113, 227, 0.35); }
+
+  .footer { background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(20px); padding: 48px 48px 36px; text-align: center; border-top: 1px solid var(--glass-border); position: relative; z-index: 2; }
+  .footer-social { display: flex; justify-content: center; gap: 12px; margin-bottom: 18px; }
+  .footer p { font-size: 14px; color: var(--text-secondary); }
+  .footer .highlight { background: linear-gradient(135deg, var(--accent), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; }
+
+  @media (max-width: 1040px) {
+    .hero-grid { flex-direction: column; text-align: center; gap: 48px; }
+    .hero-content { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .hero-actions, .social-row { justify-content: center; }
+    .hero-visual { flex: none; width: 100%; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 820px) {
+    header { padding: 0 22px; height: 66px; }
+    main { padding-top: 66px; }
+    .container { padding: 0 20px; }
+    section { padding: 68px 0; }
+    .hamburger { display: flex; }
+    .main-nav { position: fixed; top: 0; right: -100%; width: 78%; max-width: 310px; height: 100vh; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(30px); flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding: 32px; border-left: 1px solid rgba(0, 0, 0, 0.05); transition: right 0.38s cubic-bezier(0.25, 0.1, 0.25, 1); }
+    .main-nav.open { right: 0; }
+    .nav-dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: rgba(0, 113, 227, 0.04); margin-top: 8px; width: 100%; }
+    .hero-content h1 { font-size: 40px; }
+    .hero-role { font-size: 21px; }
+    .hero-frame { width: 300px; height: 370px; }
+    .brand-core { margin-left: 36px; padding: 1.8rem 1rem; }
+    .brand-core h2 { font-size: 1.9rem; }
+    .section-title { font-size: 32px; }
+    .about-panel { padding: 36px 24px; }
+    .about-top h2 { font-size: 28px; }
+    .categories-grid, .projects-gallery.layout-dynamic-grid, .projects-gallery.layout-showcase-feature, .projects-gallery.layout-vertical-focus { grid-template-columns: 1fr; }
+    .projects-gallery.layout-showcase-feature .project-card.is-featured { grid-column: span 1; }
+    .category-hero-header h1 { font-size: 36px; }
+    .category-cta-card { padding: 32px 24px; }
+    .contact-form { padding: 28px 20px; }
+  }
+
+  section { padding: 68px 0; }
+  .section-header { margin-bottom: 36px; }
+  .projects-gallery { gap: 22px; margin-bottom: 48px; }
+  .projects-gallery.layout-dynamic-grid, .projects-gallery.layout-showcase-feature, .projects-gallery.layout-vertical-focus, .projects-gallery.layout-cinema-widescreen { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .projects-gallery.layout-showcase-feature .project-card.is-featured { grid-column: auto; }
+  .project-card { height: 100%; display: flex; flex-direction: column; }
+  .project-media-wrap, .project-media-wrap.aspect-16-9, .project-media-wrap.aspect-9-16, .project-media-wrap.aspect-1-1 { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: none; flex: 0 0 auto; }
+  .project-media-wrap video { width: 100%; height: 100%; object-fit: contain; }
+  .category-preview { aspect-ratio: 16 / 9; height: auto; }
+  .category-body { padding: 22px 26px 24px; }
+  .category-card { height: 100%; }
+  #what-i-do { padding-top: 42px; padding-bottom: 48px; }
+  .about-panel { padding: 34px 38px; border-radius: 28px; }
+  .about-top { max-width: 780px; margin-bottom: 26px; }
+  .about-top h2 { font-size: 32px; margin-bottom: 10px; }
+  .about-top p { font-size: 15.5px; line-height: 1.58; }
+  .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .pillar-item { padding: 20px 19px; border-radius: 18px; }
+  .pillar-icon { width: 38px; height: 38px; margin-bottom: 11px; font-size: 16px; }
+  .pillar-item h3 { font-size: 16px; margin-bottom: 6px; }
+  .pillar-item p { font-size: 13.5px; line-height: 1.5; }
+  .category-page { padding: 30px 0 68px; }
+  .category-hero-header { margin-bottom: 34px; }
+  .contact-grid { gap: 34px; }
+
+  @media (max-width: 1040px) { .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px) {
+    section { padding: 54px 0; }
+    #what-i-do { padding-top: 28px; padding-bottom: 36px; }
+    .about-panel { padding: 28px 22px; }
+    .about-top { margin-bottom: 22px; }
+    .about-top h2 { font-size: 28px; }
+    .about-top p { font-size: 14.5px; }
+    .pillars-grid { grid-template-columns: 1fr; gap: 12px; }
+    .pillar-item { padding: 17px 18px; }
+    .projects-gallery.layout-dynamic-grid, .projects-gallery.layout-showcase-feature, .projects-gallery.layout-vertical-focus, .projects-gallery.layout-cinema-widescreen { grid-template-columns: 1fr; }
+    .projects-gallery.layout-showcase-feature .project-card.is-featured { grid-column: auto; }
+    .project-info { padding: 20px 22px 22px; }
+    .category-body { padding: 20px 22px 22px; }
+  }
+  @media (max-width: 480px) {
+    .about-panel { padding: 24px 17px; }
+    .project-info { padding: 17px 18px 19px; }
+    .projects-gallery { gap: 18px; }
+  }
+  </style>
+</head>
+<body>
+
+  <div class="parallax-bg" id="parallaxBg">
+    <div class="layer layer-1"></div>
+    <div class="layer layer-2"></div>
+    <div class="layer layer-3"></div>
+    <div class="layer layer-4"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <header id="siteHeader"></header>
+  <main id="appRoot"></main>
+  <footer class="footer" id="siteFooter"></footer>
+
+  <!-- ================= JS (config.js + app.js) ================= -->
+  <script>
+  window.PORTFOLIO_CONFIG = {
+    brand: {
+      namePrefix: "Clipi",
+      nameHighlight: "Hub",
+      tagline: "Editing · Motion Design · Graphic Design",
+      studioBadge: "creative studio",
+      motto: "where creativity meets reality",
+      avatarImage: "IMG_0811.PNG",
+      drivePortfolioUrl: "https://drive.google.com/drive/folders/1GzezXKxDaRaPYU04GTtnrhAfWD8Z3qLT?usp=share_link",
+      copyrightYear: "2025",
+      footerNote: "All rights reserved. Built with ❤️ for creators."
+    },
+    navigation: {
+      homeLabel: "Home",
+      workDropdownLabel: "Styles",
+      aboutLabel: "What I Do?",
+      contactLabel: "Contact",
+      driveButtonLabel: "Full Archive"
+    },
+    hero: {
+      badge: "✦ premium creative studio",
+      greeting: "Hi, It's",
+      brandName: "Clipi Hub",
+      rolePrefix: "I'm a",
+      typedRoles: ["Video Editor", "Motion Designer", "SaaS Animator", "Visual Storyteller"],
+      summary: "Crafting high-retention edits, fluid SaaS product animations, and dynamic motion graphics that turn raw footage and ideas into unforgettable visual experiences.",
+      primaryCta: { label: "Explore", target: "#explore-work" },
+      secondaryCta: { label: "Let's Talk!", target: "#contact" }
+    },
+    about: {
+      eyebrow: "What I Create",
+      title: "Different Styles.",
+      titleHighlight: "One Creative Vision.",
+      description: "Every story demands its own visual rhythm. Whether you're launching a SaaS product, scaling a personal brand, or building a flagship YouTube documentary, I tailor the pacing, sound design, and motion language to match your exact goal.",
+      pillars: [
+        { icon: "fas fa-wand-magic-sparkles", title: "Precision Pacing", text: "Frame-accurate cuts, seamless masking transitions, and intentional sound design." },
+        { icon: "fas fa-layer-group", title: "Apple-Grade Motion", text: "Clean UI reveals, 3D depth, and tactile typography engineered for modern brands." },
+        { icon: "fas fa-bullseye", title: "Retention-Focused", text: "Visual storytelling structured to hook viewers in the first 3 seconds and hold attention." }
+      ]
+    },
+    exploreSection: {
+      title: "Explore",
+      titleHighlight: "My Work",
+      subtitle: "Choose an editing style below to open its dedicated showcase page."
+    },
+    categories: [
+      {
+        id: "motion-graphics",
+        slug: "motion-graphics",
+        navLabel: "Motion Graphics",
+        title: "Motion Graphics",
+        shortTag: "3D · Motion Graphics",
+        icon: "fas fa-cube",
+        cardPreviewImage: "thumbnail-motion-graphics.png",
+        cardDescription: "3D icon animation, Motion Graphics, high-energy visuals built to stop the scroll.",
+        pageHeroDescription: "Bespoke 3D elements, tactile UI physics, and seamless masking transitions designed to elevate brand storytelling and commercial spots.",
+        layoutStyle: "dynamic-grid",
+        ctaHeading: "Need custom motion graphics for your brand?",
+        ctaSubtext: "Let's design bespoke 3D visuals, sequence edits tailored to your vision.",
+        projects: [
+          { id: "mg-1", title: "3D Icon Choreography", description: "Custom 3D spatial animation, depth compositing, and rhythmic motion flow.", videoSrc: "BLINKIT3D.mp4", aspect: "9:16", featured: true, tags: ["3D Motion", "Compositing", "Sound Design"] },
+          { id: "mg-2", title: "Seamless Masking Reveal", description: "Frame-matched rotoscoping and kinetic scene transitions.", videoSrc: "MaskingReveal2.mp4", aspect: "16:9", featured: true, tags: ["Masking", "Transitions", "Visual FX"] },
+          { id: "mg-3", title: "Sleek Motion Design", description: "Studio lighting simulation and fluid camera movement in 3D space.", videoSrc: "CosmosFinal.mp4", aspect: "1:1", featured: false, tags: ["3D Render", "Lighting", "Loop"] },
+          { id: "mg-4", title: "Kinetic Typography", description: "Bold typographic pacing paired with custom color grading.", videoSrc: "Supreme.mp4", aspect: "1:1", featured: false, tags: ["Typography", "Color Grade", "Short-Form"] }
+        ]
+      },
+      {
+        id: "saas-animations",
+        slug: "saas-animations",
+        navLabel: "SaaS Animations",
+        title: "SaaS Animations",
+        shortTag: "Apple-Style UI · Product Demos",
+        icon: "fas fa-laptop-code",
+        cardPreviewImage: "thumbnail-saas-animations.png",
+        cardDescription: "Apple-inspired UI animations, crisp product walkthroughs, and launch videos that make software feel effortless.",
+        pageHeroDescription: "Clean, tactile interface animations inspired by Apple keynotes—turning complex software workflows into intuitive, high-converting launch videos.",
+        layoutStyle: "showcase-feature",
+        ctaHeading: "Launching a new SaaS product or feature?",
+        ctaSubtext: "Turn your interface into a sleek, investor- and customer-ready launch film.",
+        projects: [
+          { id: "saas-1", title: "SaaS UI Launch Film", description: "Smooth 3D camera tilts, cursor choreography, and clean interface highlights.", videoSrc: "BeenOn.mp4", aspect: "16:9", featured: true, tags: ["SaaS Launch", "Apple UI Style", "60fps"] },
+          { id: "saas-2", title: "Apple-Style UI Showreel", description: "Minimalist visual storytelling with glassmorphic layers and crisp typography.", videoSrc: "EditorIntroduction.mp4", aspect: "16:9", featured: true, tags: ["UI Animation", "Motion System", "Brand Intro"] },
+          { id: "saas-3", title: "Chat GPT Animation", description: "Interactive micro-animations demonstrating seamless file workflows.", videoSrc: "Chatgptfinalrender2.mp4", aspect: "16:9", featured: false, tags: ["Product Demo", "Micro-UI", "Loop"] },
+          { id: "saas-4", title: "Apple Music", description: "Fast-paced mobile UI breakdown with tactile spring physics.", videoSrc: "Unlocked2.MP4", aspect: "1:1", featured: false, tags: ["Mobile UI", "Spring Physics", "Promo"] }
+        ]
+      },
+      {
+        id: "talking-head",
+        slug: "talking-head",
+        navLabel: "Talking Head",
+        title: "Talking Head",
+        shortTag: "High-Retention · Creators · Reels",
+        icon: "fas fa-microphone-lines",
+        cardPreviewImage: "thumbnail-talking-head.png",
+        cardDescription: "Sharp jump cuts, dynamic B-roll overlays, kinetic captions, and crisp audio built for founders and creators.",
+        pageHeroDescription: "High-retention personal brand edits engineered to maximize watch time—combining tight pacing, custom B-roll graphics, and animated subtitles.",
+        layoutStyle: "vertical-focus",
+        ctaHeading: "Want talking-head videos that actually hold attention?",
+        ctaSubtext: "Send over your raw camera footage and let's transform it into scroll-stopping content.",
+        projects: [
+          { id: "th-1", title: "Founder & Creator Retention Edit", description: "Tight jump cuts, bespoke visual callouts, dynamic captions, and layered SFX.", videoSrc: "Manthan1irl.mp4", aspect: "9:16", featured: true, tags: ["Jump Cuts", "Dynamic Captions", "B-Roll Overlay"] },
+          { id: "th-2", title: "Story Pacing", description: "Pattern-interrupt motion graphics designed for the crucial opening seconds.", videoSrc: "IMG_3540.mp4", aspect: "9:16", featured: false, tags: ["Hook Design", "Pacing", "Visual Storytelling"] }
+        ]
+      },
+      {
+        id: "long-form-cinematic",
+        slug: "long-form-cinematic",
+        navLabel: "Long Form / Cinematic",
+        title: "Long Form / Cinematic",
+        shortTag: "Commercials · Documentaries · Brand Films",
+        icon: "fas fa-film",
+        cardPreviewImage: "thumbnail-long-form.png",
+        cardDescription: "Narrative-driven long-form edits, commercial brand films, multi-cam storytelling, and rich cinema color grading.",
+        pageHeroDescription: "Widescreen storytelling with emotional pacing, multi-cam synchronization, atmospheric sound design, and theatrical color grading.",
+        layoutStyle: "cinema-widescreen",
+        ctaHeading: "Have a flagship video or brand commercial in mind?",
+        ctaSubtext: "Let's craft a cinematic piece with narrative depth, rich color, and studio sound.",
+        projects: [
+          { id: "lf-1", title: "Cinematic with Mograph", description: "High-impact widescreen commercial combining narrative pacing, VFX, and cinema color.", videoSrc: "finalwithsfx.mp4", aspect: "16:9", featured: true, tags: ["Commercial", "Cinema Color", "Sound Design"] },
+          { id: "lf-2", title: "SaaS in Long Duration", description: "Synchronized multi-angle storytelling, audio cleanup, and cohesive visual flow.", videoSrc: "Plexibly5Saas.MP4", aspect: "16:9", featured: false, tags: ["Multi-Cam", "Audio Mastering", "Story Arc"] },
+          { id: "lf-3", title: "Motion Graphics", description: "End-to-end visual direction blending editorial rhythm with custom motion.", videoSrc: "SfxFinalDraft1copy.mp4", aspect: "16:9", featured: false, tags: ["Editorial", "Color Grading", "Direction"] }
+        ]
+      }
+    ],
+    contact: {
+      title: "Let's",
+      titleHighlight: "Talk",
+      subtitle: "Have a project in mind? Pick your style or drop a message below.",
+      infoHeading: "Get In Touch",
+      email: "gurmatsingh@gmail.com",
+      phoneDisplay: "+91 79736 83168",
+      phoneHref: "+917973683168",
+      location: "Chandigarh, India",
+      emailJs: { publicKey: "NRGnCyrIbZXVTWDwq", serviceId: "service_yxpowh2", templateId: "template_8t4f7kg" },
+      socials: [
+        { name: "Instagram", icon: "fab fa-instagram", url: "https://www.instagram.com/clipihub?igsh=ZG5vNTRrN2Fkb3pq&utm_source=qr" },
+        { name: "X (Twitter)", icon: "fab fa-twitter", url: "https://x.com/clipihub" },
+        { name: "LinkedIn", icon: "fab fa-linkedin-in", url: "https://www.linkedin.com/in/clipi-hub-23b498397/" },
+        { name: "GitHub", icon: "fab fa-github", url: "https://github.com/clipihub" }
+      ]
+    }
+  };
+
+  (function () {
+    const CFG = window.PORTFOLIO_CONFIG;
+    if (!CFG) { console.error("PORTFOLIO_CONFIG missing."); return; }
+    let typedInstance = null;
+
+    function getCategoryUrl(slug) { return `#/${slug}`; }
+
+    function getCurrentRoute() {
+      const params = new URLSearchParams(window.location.search);
+      const queryStyle = params.get("style");
+      if (queryStyle) {
+        const match = CFG.categories.find((c) => c.slug === queryStyle);
+        if (match) return { page: "category", category: match };
+      }
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#/")) {
+        const slug = hash.replace("#/", "").split("?")[0].trim();
+        const match = CFG.categories.find((c) => c.slug === slug);
+        if (match) return { page: "category", category: match };
+      }
+      return { page: "home", category: null };
+    }
+
+    function navigateToHome(sectionAnchor = null) {
+      if (window.location.search) window.history.pushState({}, "", window.location.pathname);
+      window.location.hash = sectionAnchor ? sectionAnchor : "#home";
+      renderApp(sectionAnchor);
+    }
+
+    function navigateToCategory(slug) {
+      window.location.hash = `#/${slug}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHeader(route) {
+      const header = document.getElementById("siteHeader");
+      const isHome = route.page === "home";
+      const activeSlug = route.category ? route.category.slug : "";
+      header.innerHTML = `
+        <a href="#home" class="logo" data-nav-home="home">${CFG.brand.namePrefix}<span>${CFG.brand.nameHighlight}</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+        <nav class="main-nav" id="mainNav">
+          <a href="#home" class="nav-link ${isHome ? "active" : ""}" data-nav-home="home">${CFG.navigation.homeLabel}</a>
+          <a href="#what-i-do" class="nav-link" data-nav-home="what-i-do">${CFG.navigation.aboutLabel}</a>
+          <div class="nav-dropdown" id="stylesDropdown">
+            <button type="button" class="nav-dropdown-trigger ${!isHome ? "active" : ""}">${CFG.navigation.workDropdownLabel} <i class="fas fa-chevron-down"></i></button>
+            <div class="nav-dropdown-menu">
+              ${CFG.categories.map((cat) => `
+                <a href="${getCategoryUrl(cat.slug)}" class="dropdown-item ${activeSlug === cat.slug ? "active" : ""}" data-category-slug="${cat.slug}">
+                  <i class="${cat.icon}"></i><span>${cat.navLabel}</span>
+                </a>`).join("")}
+            </div>
+          </div>
+          <a href="${CFG.brand.drivePortfolioUrl}" target="_blank" rel="noopener noreferrer" class="nav-link">${CFG.navigation.driveButtonLabel} <i class="fas fa-arrow-up-right-from-square" style="font-size:11px;margin-left:3px;"></i></a>
+          <a href="#contact" class="nav-cta" data-nav-contact="true">${CFG.navigation.contactLabel}</a>
+        </nav>`;
+      bindHeaderEvents();
+    }
+
+    function renderSocialLinks() {
+      return CFG.contact.socials.map((s) => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="${s.name}"><i class="${s.icon}"></i></a>`).join("");
+    }
+
+    function renderContactSection(preselectedStyle = "") {
+      return `
+        <section id="contact">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">${CFG.contact.title} <span class="gradient-text">${CFG.contact.titleHighlight}</span></h2>
+              <p class="section-sub">${CFG.contact.subtitle}</p>
+            </div>
+            <div class="contact-grid">
+              <div class="contact-info">
+                <h3>${CFG.contact.infoHeading}</h3>
+                <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><a href="mailto:${CFG.contact.email}">${CFG.contact.email}</a></div></div>
+                <div class="contact-item"><i class="fas fa-phone"></i><div><strong>Phone</strong><a href="tel:${CFG.contact.phoneHref}">${CFG.contact.phoneDisplay}</a></div></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><span>${CFG.contact.location}</span></div></div>
+              </div>
+              <form id="contact-form" class="contact-form">
+                <div class="form-group"><input type="text" id="user_name" placeholder="Your Name" required /></div>
+                <div class="form-group"><input type="email" id="user_email" placeholder="Your Email" required /></div>
+                <div class="form-group">
+                  <select id="project_type" required>
+                    <option value="" disabled ${!preselectedStyle ? "selected" : ""}>Select Editing Style / Project Type</option>
+                    ${CFG.categories.map((cat) => `<option value="${cat.title}" ${preselectedStyle === cat.title ? "selected" : ""}>${cat.title}</option>`).join("")}
+                    <option value="Custom / Multi-Style Package">Custom / Multi-Style Package</option>
+                  </select>
+                </div>
+                <div class="form-group"><textarea id="message" rows="4" placeholder="Tell me about your project, timeline, or goals..."></textarea></div>
+                <button type="submit">Send Message <i class="fas fa-arrow-right"></i></button>
+              </form>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById("siteFooter");
+      footer.innerHTML = `
+        <div class="footer-social">${renderSocialLinks()}</div>
+        <p>© ${CFG.brand.copyrightYear} <span class="highlight">${CFG.brand.namePrefix}${CFG.brand.nameHighlight} Studio</span>. ${CFG.brand.footerNote}</p>`;
+    }
+
+    function renderHomeView() {
+      return `
+        <div class="page-view">
+          <section class="hero-section" id="home">
+            <div class="container">
+              <div class="hero-grid">
+                <div class="hero-content">
+                  <span class="eyebrow">${CFG.hero.badge}</span>
+                  <h1>${CFG.hero.greeting} <span class="gradient-text">${CFG.hero.brandName}</span></h1>
+                  <div class="hero-role">${CFG.hero.rolePrefix} <span class="typed-text gradient-text" id="typedElement"></span></div>
+                  <p class="hero-summary">${CFG.hero.summary}</p>
+                  <div class="hero-actions">
+                    <a href="${CFG.hero.primaryCta.target}" class="btn-primary">${CFG.hero.primaryCta.label} <i class="fas fa-arrow-down"></i></a>
+                    <a href="${CFG.hero.secondaryCta.target}" class="btn-outline">${CFG.hero.secondaryCta.label}</a>
+                  </div>
+                  <div class="social-row">${renderSocialLinks()}</div>
+                </div>
+                <div class="hero-visual">
+                  <div class="hero-frame">
+                    <img src="${CFG.brand.avatarImage}" class="avatar-img" alt="${CFG.brand.namePrefix}${CFG.brand.nameHighlight} Avatar" />
+                    <div class="brand-core">
+                      <i class="fas fa-video brand-icon"></i>
+                      <h2>${CFG.brand.namePrefix}<span>${CFG.brand.nameHighlight}</span></h2>
+                      <div class="tagline">${CFG.brand.tagline}</div>
+                      <div class="tag">${CFG.brand.studioBadge}</div>
+                      <p>${CFG.brand.motto}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="what-i-do">
+            <div class="container">
+              <div class="about-panel">
+                <div class="about-top">
+                  <span class="eyebrow">${CFG.about.eyebrow}</span>
+                  <h2>${CFG.about.title} <span class="gradient-text">${CFG.about.titleHighlight}</span></h2>
+                  <p>${CFG.about.description}</p>
+                </div>
+                <div class="pillars-grid">
+                  ${CFG.about.pillars.map((p) => `<div class="pillar-item"><div class="pillar-icon"><i class="${p.icon}"></i></div><h3>${p.title}</h3><p>${p.text}</p></div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="explore-work">
+            <div class="container">
+              <div class="section-header">
+                <h2 class="section-title">${CFG.exploreSection.title} <span class="gradient-text">${CFG.exploreSection.titleHighlight}</span></h2>
+                <p class="section-sub">${CFG.exploreSection.subtitle}</p>
+              </div>
+              <div class="categories-grid">
+                ${CFG.categories.map((cat) => `
+                  <article class="category-card" data-category-slug="${cat.slug}" role="button" tabindex="0" aria-label="Open ${cat.title} page">
+                    <div class="category-preview">
+                      <img src="${cat.cardPreviewImage}" alt="${cat.title} portfolio thumbnail" loading="lazy" />
+                      <div class="category-preview-overlay">
+                        <span class="category-tag-pill">${cat.shortTag}</span>
+                        <span class="category-count-pill">${cat.projects.length} Projects</span>
+                      </div>
+                    </div>
+                    <div class="category-body">
+                      <div class="category-title-row">
+                        <div class="category-title-group">
+                          <div class="category-icon-badge"><i class="${cat.icon}"></i></div>
+                          <h3>${cat.title}</h3>
+                        </div>
+                        <div class="category-arrow"><i class="fas fa-arrow-right"></i></div>
+                      </div>
+                      <p>${cat.cardDescription}</p>
+                      <span class="category-explore-link">View ${cat.title} Showcase <i class="fas fa-chevron-right" style="font-size:11px;"></i></span>
+                    </div>
+                  </article>`).join("")}
+              </div>
+            </div>
+          </section>
+          ${renderContactSection()}
+        </div>`;
+    }
+
+    function getAspectClass(aspect) {
+      if (aspect === "9:16") return "aspect-9-16";
+      if (aspect === "1:1") return "aspect-1-1";
+      return "aspect-16-9";
+    }
+
+    function renderCategoryView(category) {
+      const layoutClass = `layout-${category.layoutStyle || "dynamic-grid"}`;
+      return `
+        <div class="page-view category-page">
+          <div class="container">
+            <div class="breadcrumb-bar">
+              <a href="#home" class="back-btn" data-nav-home="explore-work"><i class="fas fa-arrow-left"></i> Back to All Styles</a>
+              <div class="breadcrumb-trail">
+                <a href="#home" data-nav-home="home">${CFG.navigation.homeLabel}</a><span>/</span><span class="current">${category.title}</span>
+              </div>
+            </div>
+            <div class="style-switcher-bar" aria-label="Switch Editing Style">
+              ${CFG.categories.map((cat) => `
+                <a href="${getCategoryUrl(cat.slug)}" class="style-pill ${cat.slug === category.slug ? "active" : ""}" data-category-slug="${cat.slug}">
+                  <i class="${cat.icon}" style="margin-right:6px;"></i>${cat.navLabel}
+                </a>`).join("")}
+            </div>
+            <div class="category-hero-header">
+              <span class="eyebrow"><i class="${category.icon}"></i> ${category.shortTag}</span>
+              <h1><span class="gradient-text">${category.title}</span></h1>
+              <p>${category.pageHeroDescription}</p>
+            </div>
+            <div class="projects-gallery ${layoutClass}">
+              ${category.projects.map((proj) => `
+                <article class="project-card ${proj.featured ? "is-featured" : ""}">
+                  <div class="project-media-wrap ${getAspectClass(proj.aspect)}">
+                    <video controls preload="metadata" playsinline><source src="${proj.videoSrc}" type="video/mp4" /></video>
+                  </div>
+                  <div class="project-info">
+                    ${proj.tags && proj.tags.length ? `<div class="project-tags">${proj.tags.map((t) => `<span class="project-tag">${t}</span>`).join("")}</div>` : ""}
+                    <h3>${proj.title}</h3>
+                    ${proj.description ? `<p>${proj.description}</p>` : ""}
+                  </div>
+                </article>`).join("")}
+            </div>
+            <div class="category-cta-card">
+              <div class="category-cta-copy">
+                <h2>${category.ctaHeading}</h2>
+                <p>${category.ctaSubtext}</p>
+              </div>
+              <div class="category-cta-actions">
+                <a href="#contact" class="btn-primary" data-scroll-contact="true">Book ${category.title} <i class="fas fa-arrow-right"></i></a>
+                <a href="#home" class="btn-outline" data-nav-home="explore-work">Explore Other Styles</a>
+              </div>
+            </div>
+          </div>
+          ${renderContactSection(category.title)}
+        </div>`;
+    }
+
+    function initTypedEffect() {
+      if (typedInstance) { typedInstance.destroy(); typedInstance = null; }
+      const el = document.getElementById("typedElement");
+      if (!el) return;
+      if (typeof Typed !== "undefined") {
+        typedInstance = new Typed("#typedElement", {
+          strings: CFG.hero.typedRoles, typeSpeed: 48, backSpeed: 28, backDelay: 1500, startDelay: 250, loop: true, showCursor: true, cursorChar: "|"
+        });
+      } else {
+        el.textContent = CFG.hero.typedRoles[0] || "Video Editor";
+      }
+    }
+
+    function bindHeaderEvents() {
+      const hamburger = document.getElementById("hamburger");
+      const mainNav = document.getElementById("mainNav");
+      if (hamburger && mainNav) {
+        hamburger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          hamburger.classList.toggle("active");
+          mainNav.classList.toggle("open");
+        });
+      }
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll("[data-nav-home]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetSection = el.getAttribute("data-nav-home");
+          navigateToHome(targetSection);
+        });
+      });
+
+      document.querySelectorAll("[data-category-slug]").forEach((el) => {
+        const slug = el.getAttribute("data-category-slug");
+        el.addEventListener("click", (e) => { e.preventDefault(); navigateToCategory(slug); });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigateToCategory(slug); }
+        });
+      });
+
+      document.querySelectorAll("[data-nav-contact], [data-scroll-contact]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const contactEl = document.getElementById("contact");
+          if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+          const mainNav = document.getElementById("mainNav");
+          const hamburger = document.getElementById("hamburger");
+          if (mainNav) mainNav.classList.remove("open");
+          if (hamburger) hamburger.classList.remove("active");
+        });
+      });
+
+      const contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const submitBtn = contactForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+          submitBtn.disabled = true;
+          const name = document.getElementById("user_name").value;
+          const templateParams = {
+            from_name: name,
+            from_email: document.getElementById("user_email").value,
+            project_type: document.getElementById("project_type").value,
+            message: document.getElementById("message").value
+          };
+          if (typeof emailjs !== "undefined") {
+            emailjs.send(CFG.contact.emailJs.serviceId, CFG.contact.emailJs.templateId, templateParams)
+              .then(() => { alert(`Thanks ${name}! Your message has been sent successfully.`); contactForm.reset(); })
+              .catch((err) => { console.error("EmailJS Error:", err); alert("Something went wrong sending your message. Please try emailing directly."); })
+              .finally(() => { submitBtn.innerHTML = originalText; submitBtn.disabled = false; });
+          } else {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    }
+
+    function renderApp(scrollTargetId = null) {
+      const route = getCurrentRoute();
+      const appRoot = document.getElementById("appRoot");
+      renderHeader(route);
+      if (route.page === "category" && route.category) {
+        document.title = `${route.category.title} · ${CFG.brand.namePrefix}${CFG.brand.nameHighlight}`;
+        appRoot.innerHTML = renderCategoryView(route.category);
+      } else {
+        document.title = `${CFG.brand.namePrefix}${CFG.brand.nameHighlight} · Premium Creative Studio`;
+        appRoot.innerHTML = renderHomeView();
+        initTypedEffect();
+      }
+      renderFooter();
+      bindViewEvents();
+      if (scrollTargetId) {
+        requestAnimationFrame(() => {
+          const target = document.getElementById(scrollTargetId);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof emailjs !== "undefined" && CFG.contact.emailJs.publicKey) {
+        emailjs.init(CFG.contact.emailJs.publicKey);
+      }
+      renderApp();
+      const parallaxBg = document.getElementById("parallaxBg");
+      if (parallaxBg) {
+        const layers = parallaxBg.querySelectorAll(".layer");
+        let ticking = false;
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const scrollY = window.scrollY;
+              const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+              const progress = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0;
+              parallaxBg.style.transform = `translateY(${progress * -28}px)`;
+              layers.forEach((layer, idx) => {
+                const speed = 0.2 + idx * 0.12;
+                const moveY = progress * (38 + idx * 14) * speed;
+                layer.style.transform = `translateY(${moveY}px)`;
+              });
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash;
+      if (hash === "#what-i-do" || hash === "#explore-work" || hash === "#contact" || hash === "#home") {
+        const route = getCurrentRoute();
+        if (route.page === "home") {
+          const target = document.getElementById(hash.replace("#", ""));
+          if (target) { target.scrollIntoView({ behavior: "smooth" }); return; }
+        }
+      }
+      renderApp();
+    });
+
+    window.addEventListener("popstate", () => renderApp());
+  })();
+  </script>
+</body>
+</html>
